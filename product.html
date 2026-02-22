@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AniWear product details — premium anime-inspired clothing.">
+    <title>Product — AniWear</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="images/ryu_dragon_logo.png" alt="Ryu & Dragon"><span
+                    class="logo-caption">RYU &<br>DRAGON</span></a>
+            <nav class="nav">
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="catalog.html">Shop</a>
+                    <a href="catalog?category=tshirts">T-Shirts</a>
+                    <a href="catalog?category=hoodies">Hoodies</a>
+                    <a href="catalog?category=jackets">Jackets</a>
+                </div>
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Search anime merch...">
+                </div>
+            </nav>
+            <div class="nav-actions">
+                <a href="wishlist.html" class="btn-icon" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span class="wishlist-count" style="display:none">0</span>
+                </a>
+                <a href="cart.html" class="btn-icon" title="Shopping Bag">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span class="cart-count" style="display:none">0</span>
+                </a>
+                <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav">
+        <a href="index.html">Home</a> <a href="catalog.html">Shop All</a>
+        <a href="wishlist.html">Wishlist</a> <a href="cart.html">Cart</a>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="section product-detail">
+        <div class="container">
+            <div class="breadcrumb" id="product-breadcrumb">
+                <a href="index.html">Home</a><span class="separator">/</span>
+                <a href="catalog.html">Shop</a><span class="separator">/</span>
+                <span class="current" id="breadcrumb-name">Product</span>
+            </div>
+            <div class="product-detail-grid" id="product-content">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <h2 class="section-title">You Might Also Like</h2>
+            <p class="section-subtitle">More anime drip for your collection</p>
+            <div class="products-grid" id="related-grid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><img src="images/ryu_dragon_logo.png" alt="Ryu & Dragon"><span
+                            class="logo-caption">RYU &<br>DRAGON</span></div>
+                    <p>Premium anime-inspired clothing for true fans.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="catalog?category=tshirts">T-Shirts</a><a href="catalog?category=hoodies">Hoodies</a>
+                    <a href="catalog?category=jackets">Jackets</a><a href="catalog?category=bottoms">Bottoms</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Contact Us</a><a href="#">Size Guide</a><a href="#">Shipping</a><a href="#">Returns</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About</a><a href="#">Blog</a><a href="#">Privacy</a><a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AniWear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get('id'));
+            const product = getProduct(productId);
+
+            if (!product) {
+                document.getElementById('product-content').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div class="empty-icon">😵</div>
+            <h2>Product not found</h2>
+            <p>This product doesn't exist or has been removed.</p>
+            <a href="catalog.html" class="btn btn-primary">Browse Catalog</a>
+          </div>`;
+                return;
+            }
+
+            document.title = `${product.name} — AniWear`;
+            document.getElementById('breadcrumb-name').textContent = product.name;
+
+            const mainImg = product.image;
+            const inWish = isInWishlist(product.id);
+            const stars = '★'.repeat(Math.floor(product.rating)) + (product.rating % 1 >= 0.5 ? '★' : '') + '☆'.repeat(5 - Math.ceil(product.rating));
+
+            document.getElementById('product-content').innerHTML = `
+        <div class="product-gallery">
+          <div class="product-main-image">
+            <img id="main-product-img" src="${mainImg}" alt="${product.name}">
+          </div>
+        </div>
+        <div class="product-info-section">
+          <div class="product-brand-name">${product.brand}</div>
+          <h1>${product.name}</h1>
+          <div class="product-card-rating" style="margin:8px 0 16px;font-size:0.9rem">
+            <span class="stars" style="font-size:1.1rem">${stars}</span> ${product.rating} | ${product.reviews} Reviews
+          </div>
+          <div class="product-price-block">
+            <span class="current">${formatPrice(product.price)}</span>
+            <span class="original">${formatPrice(product.originalPrice)}</span>
+            <span class="discount">(${product.discount}% OFF)</span>
+          </div>
+          ${product.badge ? `<div style="margin-bottom:20px"><span class="badge badge-${product.badge}">${product.badge}</span></div>` : ''}
+          <div class="size-selector">
+            <h3>Select Size</h3>
+            <div class="size-options">
+              ${product.sizes.map((s, i) => `<button class="size-option ${i === 1 ? 'active' : ''}" onclick="selectSize(this, '${s}')">${s}</button>`).join('')}
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-lg" id="add-to-bag-btn" onclick="handleAddToBag(${product.id})">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Add to Bag
+            </button>
+            <button class="btn btn-secondary btn-lg ${inWish ? 'active' : ''}" onclick="toggleWishlist(${product.id})" data-wishlist-id="${product.id}">
+              ${inWish ? '❤️ Wishlisted' : '🤍 Wishlist'}
+            </button>
+          </div>
+          <div class="product-description">
+            <h3>Description</h3>
+            <p>${product.description}</p>
+          </div>
+          <div class="product-features">
+            <h3>Features</h3>
+            <ul>${product.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          </div>
+          <div style="padding:16px;background:var(--bg-midnight);border-radius:var(--radius-sm);display:flex;gap:24px;flex-wrap:wrap;font-size:0.85rem;color:var(--text-secondary)">
+            <span>🚚 Free delivery over ₹1,999</span>
+            <span>↩️ 30-day returns</span>
+            <span>✨ Authentic merch</span>
+          </div>
+        </div>`;
+
+            // Related products
+            const related = PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.series === product.series)).slice(0, 4);
+            document.getElementById('related-grid').innerHTML = related.map(p => renderProductCard(p)).join('');
+        });
+
+        let selectedSize = 'M';
+        function selectSize(el, size) {
+            document.querySelectorAll('.size-option').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+            selectedSize = size;
+        }
+        function handleAddToBag(productId) {
+            addToCart(productId, selectedSize, 1);
+        }
+        function changeImage(src, thumb) {
+            document.getElementById('main-product-img').src = src;
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

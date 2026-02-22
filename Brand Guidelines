@@ -1,0 +1,137 @@
+# AniWear — Brand Guidelines
+
+## Brand Identity
+
+**Brand Name:** AniWear  
+**Tagline:** "Wear Your Anime Soul"  
+**Industry:** Anime-Inspired Fashion E-Commerce  
+
+AniWear is a premium anime-inspired clothing brand that bridges the gap between Japanese pop culture and everyday fashion. We create wearable art that lets fans express their love for anime through bold, stylish, and comfortable clothing.
+
+---
+
+## Logo & Wordmark
+
+- **Primary Logo:** "AniWear" in Orbitron font with neon gradient underline
+- **Icon Mark:** Stylized "A" with anime eye motif
+- **Clear Space:** Minimum 16px padding around logo on all sides
+- **Minimum Size:** 120px width for digital, 1 inch for print
+
+---
+
+## Color Palette
+
+### Primary Colors
+| Color         | Hex       | Usage                          |
+|---------------|-----------|--------------------------------|
+| Void Black    | `#0a0a0f` | Primary background             |
+| Deep Space    | `#12121a` | Card backgrounds, sections     |
+| Midnight      | `#1a1a2e` | Secondary backgrounds, inputs  |
+
+### Accent Colors
+| Color         | Hex       | Usage                          |
+|---------------|-----------|--------------------------------|
+| Neon Magenta  | `#e91e8c` | Primary CTA, highlights        |
+| Cyber Cyan    | `#00d4ff` | Secondary accents, links       |
+| Electric Violet| `#7c3aed`| Tertiary accents, badges       |
+| Sakura Pink   | `#ff6b9d` | Wishlist hearts, soft accents  |
+
+### Neutral Colors
+| Color         | Hex       | Usage                          |
+|---------------|-----------|--------------------------------|
+| Ghost White   | `#e8e6f0` | Primary text                   |
+| Silver Mist   | `#9896a6` | Secondary text, captions       |
+| Slate Gray    | `#2a2a3e` | Borders, dividers              |
+
+### Gradient
+- **Primary Gradient:** `linear-gradient(135deg, #e91e8c, #7c3aed, #00d4ff)`
+- **Card Glow:** `0 0 20px rgba(233,30,140,0.3)`
+
+---
+
+## Typography
+
+### Font Stack
+| Role       | Font       | Weight    | Usage                     |
+|------------|------------|-----------|---------------------------|
+| Display    | Orbitron   | 700-900   | Hero headlines, logo      |
+| Headings   | Outfit     | 600-700   | Section titles, nav items |
+| Body       | Outfit     | 300-400   | Body text, descriptions   |
+| Accent     | Orbitron   | 400       | Prices, badges, counters  |
+
+### Scale
+- Hero: 3.5rem / 56px
+- H1: 2.5rem / 40px
+- H2: 2rem / 32px
+- H3: 1.5rem / 24px
+- Body: 1rem / 16px
+- Small: 0.875rem / 14px
+- Caption: 0.75rem / 12px
+
+---
+
+## Visual Style
+
+### Aesthetic
+- **Theme:** Dark cyberpunk meets anime culture
+- **Feel:** Premium, edgy, youthful, expressive
+- **Inspiration:** Akihabara neon signs, anime aesthetic, cyberpunk fashion
+
+### Card Design
+- Glassmorphism effect with subtle backdrop-blur
+- Rounded corners (12px-16px)
+- Neon border glow on hover
+- Subtle gradient overlays
+
+### Animations
+- Smooth hover transitions (0.3s ease)
+- Neon glow pulse on interactive elements
+- Card lift effect on hover (translateY -8px)
+- Fade-in on scroll for content sections
+
+### Imagery
+- High-contrast product photography on dark backgrounds
+- Anime-style illustrations for categories
+- Gradient overlays on hero images
+
+---
+
+## Tone of Voice
+
+- **Bold & Confident:** "Drop your fit. Own the spotlight."
+- **Culture-Savvy:** References to anime, manga, and Japanese pop culture
+- **Inclusive:** All sizes, all fandoms, all vibes
+- **Premium Feel:** Quality-first messaging without being pretentious
+
+### Example Copy
+- "Level up your wardrobe"
+- "Main Character Energy"
+- "Anime drip, real world fit"
+- "From screen to street"
+
+---
+
+## UI Components
+
+### Buttons
+- **Primary:** Gradient background (magenta → violet), white text, rounded (8px)
+- **Secondary:** Transparent with gradient border, gradient text
+- **Icon:** Circular, glass background, neon icon
+
+### Cards
+- Dark glass background (`rgba(18,18,26,0.8)`)
+- Backdrop blur (12px)
+- 1px border `rgba(255,255,255,0.06)`
+- Hover: border glow + lift effect
+
+### Badges
+- Small rounded pills with gradient backgrounds
+- Used for: "NEW", "SALE", "TRENDING", "LIMITED"
+
+---
+
+## Target Audience
+- Anime & manga enthusiasts aged 16-35
+- Streetwear and pop culture fashion lovers
+- Cosplay community seeking everyday wearable pieces
+- Gaming and otaku culture followers
